@@ -20,6 +20,8 @@ jobs:
           script: |
             set -e
             cd /var/www/fundraising
+            git config --global --add safe.directory /var/www/fundraising
+            git checkout -- composer.lock || true
             git pull origin main
             COMPOSER_ALLOW_SUPERUSER=1 composer update --no-dev --optimize-autoloader --no-interaction
             php artisan migrate --force

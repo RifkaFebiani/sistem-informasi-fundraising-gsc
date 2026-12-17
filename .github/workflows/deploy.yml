@@ -1,34 +1,64 @@
-name: Auto Deploy to Hostinger VPS
+name: Deploy Website Fundraising GSC ke VPS
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy Laravel to VPS via SSH
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: 22
-          script: |
-            set -e
-            cd /var/www/fundraising
-            git config --global --add safe.directory /var/www/fundraising
-            git checkout -- composer.lock || true
-            git pull origin main
-            COMPOSER_ALLOW_SUPERUSER=1 composer update --no-dev --optimize-autoloader --no-interaction
-            php artisan migrate --force
-            php artisan optimize:clear
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-            chown -R nginx:nginx /var/www/fundraising/storage /var/www/fundraising/bootstrap/cache
-            chmod -R 775 /var/www/fundraising/storage /var/www/fundraising/bootstrap/cache
-            systemctl reload php-fpm || true
+      - name: Siapkan SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+      - name: Deploy ke VPS Hostinger via SSH
+        run: |
+          PORT="${{ secrets.VPS_PORT }}"
+          PORT="${PORT:-22}"
+          for attempt in 1 2 3; do
+            echo "Menghubungkan ke VPS (percobaan ke-$attempt)..."
+            if ssh -i ~/.ssh/deploy_key \
+              -p "$PORT" \
+              -o StrictHostKeyChecking=no \
+              -o BatchMode=yes \
+              -o ConnectTimeout=30 \
+              -o ConnectionAttempts=3 \
+              -o ServerAliveInterval=15 \
+              "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" '
+                set -e
+                cd /var/www/fundraising
+                git config --global --add safe.directory /var/www/fundraising
+
+                OLD_HEAD=$(git rev-parse HEAD)
+                git fetch origin main
+                git reset --hard origin/main
+                CHANGED=$(git diff --name-only "$OLD_HEAD" HEAD || true)
+
+                if [ ! -d vendor ] || echo "$CHANGED" | grep -qE "composer\.(json|lock)"; then
+                  COMPOSER_ALLOW_SUPERUSER=1 composer update --no-dev --optimize-autoloader --no-interaction
+                fi
+
+                php artisan migrate --force
+                php artisan storage:link || true
+                php artisan optimize:clear
+                php artisan config:cache
+                php artisan route:cache
+                php artisan view:cache
+
+                chown -R nginx:nginx storage bootstrap/cache
+                chmod -R 775 storage bootstrap/cache
+                systemctl reload php-fpm || true
+              '; then
+              echo "Deploy berhasil!"
+              exit 0
+            fi
+            echo "Percobaan ke-$attempt gagal, mencoba ulang dalam 5 detik..."
+            sleep 5
+          done
+          exit 1

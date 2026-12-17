@@ -4,63 +4,71 @@
 @section('page_title', 'Dashboard Ringkasan')
 
 @section('content')
-<div class="space-y-8">
-    <!-- Stat Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<div class="space-y-5 sm:space-y-7">
+    <!-- Stat Cards Grid (2x2 di Mobile, 4 Kolom di Desktop) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         <!-- Total Dana Terverifikasi -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Dana Terverifikasi</p>
-            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">
-                Rp {{ number_format($stats['total_verified_amount'], 0, ',', '.') }}
-            </h3>
-            <div class="mt-4 flex items-center text-xs text-slate-500">
+        <div class="bg-white rounded p-3.5 sm:p-5 border border-slate-200/80 shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+                <p class="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider leading-tight">Dana Terverifikasi</p>
+                <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1 break-words">
+                    Rp {{ number_format($stats['total_verified_amount'], 0, ',', '.') }}
+                </h3>
+            </div>
+            <div class="mt-2.5 sm:mt-4 flex items-center text-[11px] sm:text-xs text-slate-500">
                 <span class="text-[#077A97] font-semibold">
                     {{ $stats['verified_transactions'] }} transaksi
                 </span>
-                <span class="mx-2">•</span>
-                <span>Telah masuk mutasi bank</span>
+                <span class="hidden sm:inline mx-2">•</span>
+                <span class="hidden sm:inline">Telah masuk mutasi bank</span>
             </div>
         </div>
 
         <!-- Menunggu Verifikasi (High Priority) -->
-        <a href="{{ route('admin.donations.index', ['status' => 'pending_verification']) }}" class="bg-white rounded-2xl p-6 border {{ $stats['pending_verification'] > 0 ? 'border-amber-300 ring-2 ring-amber-400/20 bg-amber-50/20' : 'border-slate-200/80' }} shadow-sm relative overflow-hidden group hover:shadow-md transition-all block">
-            <p class="text-xs font-semibold text-amber-700 uppercase tracking-wider">
-                Menunggu Verifikasi
-            </p>
-            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">
-                {{ $stats['pending_verification'] }} <span class="text-sm font-normal text-slate-500">Transaksi</span>
-            </h3>
-            <div class="mt-4 flex items-center text-xs text-amber-700 font-medium">
-                <span>Wajib periksa mutasi bank &raquo;</span>
+        <a href="{{ route('admin.donations.index', ['status' => 'pending_verification']) }}" class="bg-white rounded p-3.5 sm:p-5 border {{ $stats['pending_verification'] > 0 ? 'border-amber-300 ring-2 ring-amber-400/20 bg-amber-50/20' : 'border-slate-200/80' }} shadow-sm relative overflow-hidden group hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+                <p class="text-[10px] sm:text-xs font-bold text-amber-700 uppercase tracking-wider leading-tight">
+                    Menunggu Verifikasi
+                </p>
+                <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">
+                    {{ $stats['pending_verification'] }} <span class="text-xs sm:text-sm font-normal text-slate-500">Transaksi</span>
+                </h3>
+            </div>
+            <div class="mt-2.5 sm:mt-4 flex items-center text-[11px] sm:text-xs text-amber-700 font-medium">
+                <span>Periksa mutasi &raquo;</span>
             </div>
         </a>
 
         <!-- Perlu Tindak Lanjut -->
-        <a href="{{ route('admin.donations.index', ['status' => 'action_needed']) }}" class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm relative overflow-hidden group hover:shadow-md transition-all block">
-            <p class="text-xs font-semibold text-rose-700 uppercase tracking-wider">Perlu Tindak Lanjut</p>
-            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">
-                {{ $stats['action_needed'] }} <span class="text-sm font-normal text-slate-500">Transaksi</span>
-            </h3>
-            <div class="mt-4 flex items-center text-xs text-slate-500">
-                <span>Mutasi / nominal perlu konfirmasi</span>
+        <a href="{{ route('admin.donations.index', ['status' => 'action_needed']) }}" class="bg-white rounded p-3.5 sm:p-5 border border-slate-200/80 shadow-sm relative overflow-hidden group hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+                <p class="text-[10px] sm:text-xs font-bold text-rose-700 uppercase tracking-wider leading-tight">Perlu Tindak Lanjut</p>
+                <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">
+                    {{ $stats['action_needed'] }} <span class="text-xs sm:text-sm font-normal text-slate-500">Transaksi</span>
+                </h3>
+            </div>
+            <div class="mt-2.5 sm:mt-4 flex items-center text-[11px] sm:text-xs text-slate-500">
+                <span>Perlu konfirmasi &raquo;</span>
             </div>
         </a>
 
         <!-- Donatur Unik -->
-        <a href="{{ route('admin.donors.index') }}" class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm relative overflow-hidden group hover:shadow-md transition-all block">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Donatur Terverifikasi</p>
-            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">
-                {{ $stats['unique_donors'] }} <span class="text-sm font-normal text-slate-500">Donatur</span>
-            </h3>
-            <div class="mt-4 flex items-center text-xs text-[#077A97] font-semibold">
-                <span>Buka Rekapitulasi Donatur &raquo;</span>
+        <a href="{{ route('admin.donors.index') }}" class="bg-white rounded p-3.5 sm:p-5 border border-slate-200/80 shadow-sm relative overflow-hidden group hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+                <p class="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider leading-tight">Donatur Terverifikasi</p>
+                <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">
+                    {{ $stats['unique_donors'] }} <span class="text-xs sm:text-sm font-normal text-slate-500">Donatur</span>
+                </h3>
+            </div>
+            <div class="mt-2.5 sm:mt-4 flex items-center text-[11px] sm:text-xs text-[#077A97] font-semibold">
+                <span>Rekap Donatur &raquo;</span>
             </div>
         </a>
     </div>
 
     <!-- Prioritas: Menunggu Verifikasi Bendahara -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+    <div class="bg-white rounded border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
                     <i data-lucide="file-check-2" class="w-5 h-5"></i>
@@ -111,11 +119,11 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     @if($donation->program)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $donation->program->is_general ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-800' }}">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $donation->program->is_general ? 'bg-[#EDF6F8] text-[#077A97] border border-[#D4EAEF]' : 'bg-slate-100 text-slate-800' }}">
                                             {{ $donation->program->title }}
                                         </span>
                                     @else
-                                        <span class="text-slate-400 italic">Donasi Umum</span>
+                                        <span class="text-slate-400 italic">Sedekah</span>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 font-semibold text-[#077A97]">
@@ -142,38 +150,38 @@
     </div>
 
     <!-- Grid: Capaian Program & Transaksi Terbaru -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Rekap Program Aktif (1 Kolom) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-7">
+        <!-- Rekap Program Aktif (1 Kolom - Padat & Scroll Internal di Mobile) -->
+        <div class="bg-white rounded border border-slate-200/80 shadow-sm p-4 sm:p-5 flex flex-col">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="layers" class="w-5 h-5 text-[#077A97]"></i>
-                    <h3 class="text-sm font-bold text-slate-900">Program Donasi Aktif</h3>
+                    <i data-lucide="layers" class="w-4 h-4 text-[#077A97]"></i>
+                    <h3 class="text-sm font-bold text-slate-900">Program Aktif ({{ $programs->count() }})</h3>
                 </div>
-                <a href="{{ route('admin.programs.index') }}" class="text-xs font-semibold text-[#077A97] hover:text-[#095E70]">Semua</a>
+                <a href="{{ route('admin.programs.index') }}" class="text-xs font-semibold text-[#077A97] hover:text-[#095E70]">Semua &raquo;</a>
             </div>
 
-            <div class="space-y-4">
+            <div class="divide-y divide-slate-100 max-h-[320px] lg:max-h-[420px] overflow-y-auto pr-1">
                 @foreach($programs as $program)
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+                    <div class="py-3 space-y-1.5">
                         <div class="flex items-start justify-between gap-2">
                             <h4 class="text-xs font-bold text-slate-900 leading-snug">{{ $program->title }}</h4>
                             @if($program->is_general)
-                                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-700 whitespace-nowrap">Donasi Umum</span>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#EDF6F8] text-[#077A97] border border-[#D4EAEF] whitespace-nowrap">Sedekah</span>
                             @endif
                         </div>
 
-                        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+                        <div class="flex items-center justify-between text-[11px] text-slate-500">
                             <span>Terkumpul: <b class="text-[#077A97]">Rp {{ number_format($program->collected_amount, 0, ',', '.') }}</b></span>
                             @if($program->target_amount)
                                 <span>Target: Rp {{ number_format($program->target_amount, 0, ',', '.') }}</span>
                             @else
-                                <span class="italic text-[11px]">Tanpa Target Batas</span>
+                                <span class="italic">Tanpa Target</span>
                             @endif
                         </div>
 
                         @if($program->target_amount)
-                            <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                            <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                                 <div class="h-full bg-[#077A97] rounded-full" style="width: {{ $program->progress_percentage }}%"></div>
                             </div>
                         @endif
@@ -183,8 +191,8 @@
         </div>
 
         <!-- 8 Transaksi Terbaru Keseluruhan (2 Kolom) -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+        <div class="lg:col-span-2 bg-white rounded border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <i data-lucide="history" class="w-5 h-5 text-[#077A97]"></i>
                     <h3 class="text-sm font-bold text-slate-900">Riwayat Transaksi Terbaru</h3>

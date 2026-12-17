@@ -49,27 +49,27 @@
         </div>
     @endif
 
-    <!-- KPI Summary Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <!-- KPI Summary Cards (Rapi di Mobile: 1 Atas + 2 Bawah, 3 Kolom di Desktop) -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
         <!-- Total Berita -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Kabar Penyaluran</p>
-            <h4 class="text-2xl font-black text-slate-900 mt-1">{{ number_format($stats['total'], 0, ',', '.') }}</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">Dokumentasi kebaikan</p>
+        <div class="col-span-2 sm:col-span-1 p-3.5 sm:p-5 rounded bg-white border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 leading-tight">Total Kabar Penyaluran</p>
+            <h4 class="text-lg sm:text-2xl font-black text-slate-900 mt-1">{{ number_format($stats['total'], 0, ',', '.') }}</h4>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Dokumentasi kebaikan</p>
         </div>
 
         <!-- Diterbitkan -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tayang di Publik</p>
-            <h4 class="text-2xl font-black text-slate-900 mt-1">{{ number_format($stats['published'], 0, ',', '.') }}</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">Bisa dibaca oleh donatur</p>
+        <div class="p-3.5 sm:p-5 rounded bg-white border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 leading-tight">Tayang di Publik</p>
+            <h4 class="text-lg sm:text-2xl font-black text-slate-900 mt-1">{{ number_format($stats['published'], 0, ',', '.') }}</h4>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Dibaca donatur</p>
         </div>
 
         <!-- Draf / Diarsipkan -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Draf / Diarsipkan</p>
-            <h4 class="text-2xl font-black text-slate-900 mt-1">{{ number_format($stats['draft'], 0, ',', '.') }}</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">Belum tampil di halaman web</p>
+        <div class="p-3.5 sm:p-5 rounded bg-white border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 leading-tight">Draf / Diarsipkan</p>
+            <h4 class="text-lg sm:text-2xl font-black text-slate-900 mt-1">{{ number_format($stats['draft'], 0, ',', '.') }}</h4>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Belum tayang</p>
         </div>
     </div>
 

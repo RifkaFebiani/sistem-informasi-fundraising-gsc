@@ -25,34 +25,34 @@
         </div>
     </div>
 
-    <!-- KPI Summary Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- KPI Summary Cards (2x2 di Mobile, 4 Kolom di Desktop) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Total Donatur Unik -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Donatur Unik</p>
-            <h4 class="text-2xl font-black text-slate-900 mt-1">{{ number_format($kpis['total_donors'], 0, ',', '.') }}</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">Tercatat per nomor WhatsApp</p>
+        <div class="p-3.5 sm:p-5 rounded bg-white border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 leading-tight">Total Donatur Unik</p>
+            <h4 class="text-lg sm:text-2xl font-black text-slate-900 mt-1">{{ number_format($kpis['total_donors'], 0, ',', '.') }}</h4>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Per nomor WhatsApp</p>
         </div>
 
         <!-- Donatur Berulang / Loyal -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Donatur Berulang</p>
-            <h4 class="text-2xl font-black text-slate-900 mt-1">{{ number_format($kpis['loyal_donors'], 0, ',', '.') }}</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">Berdonasi lebih dari 1 kali</p>
+        <div class="p-3.5 sm:p-5 rounded bg-white border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 leading-tight">Donatur Berulang</p>
+            <h4 class="text-lg sm:text-2xl font-black text-slate-900 mt-1">{{ number_format($kpis['loyal_donors'], 0, ',', '.') }}</h4>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Lebih dari 1 kali</p>
         </div>
 
         <!-- Total Dana Terverifikasi -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Dana Terverifikasi</p>
-            <h4 class="text-2xl font-black text-slate-900 mt-1">Rp {{ number_format($kpis['total_verified_amount'], 0, ',', '.') }}</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">Sah masuk kas amanah GSC</p>
+        <div class="p-3.5 sm:p-5 rounded bg-white border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 leading-tight">Total Terverifikasi</p>
+            <h4 class="text-lg sm:text-2xl font-black text-slate-900 mt-1 break-words">Rp {{ number_format($kpis['total_verified_amount'], 0, ',', '.') }}</h4>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Sah masuk kas GSC</p>
         </div>
 
         <!-- Rata-rata per Donatur -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rata-rata per Donatur</p>
-            <h4 class="text-2xl font-black text-slate-900 mt-1">Rp {{ number_format($kpis['avg_donation'], 0, ',', '.') }}</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">Kontribusi kedermawanan</p>
+        <div class="p-3.5 sm:p-5 rounded bg-white border border-slate-200/80 shadow-sm">
+            <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 leading-tight">Rata-rata Donatur</p>
+            <h4 class="text-lg sm:text-2xl font-black text-slate-900 mt-1 break-words">Rp {{ number_format($kpis['avg_donation'], 0, ',', '.') }}</h4>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Kontribusi donasi</p>
         </div>
     </div>
 

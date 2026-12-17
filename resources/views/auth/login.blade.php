@@ -156,21 +156,6 @@
                     </a>
                 </p>
             </div>
-
-            <!-- Development Credentials Helper -->
-            <div class="mt-6 pt-4 border-t border-[#E2E8F0]">
-                <details class="text-[11px] text-[#64748B] group cursor-pointer">
-                    <summary class="font-semibold text-[#475569] hover:text-[#077A97] flex items-center justify-between list-none py-1">
-                        <span class="flex items-center gap-1.5"><i data-lucide="key" class="w-3.5 h-3.5 text-[#077A97]"></i> Akun Uji Coba (Development)</span>
-                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 group-open:rotate-180 transition-transform"></i>
-                    </summary>
-                    <div class="mt-2.5 p-3 rounded bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-[10px] space-y-1.5 text-[#475569]">
-                        <div class="flex justify-between items-center"><span class="text-[#64748B]">Donatur:</span> <span class="font-bold text-[#0F172A]">donatur@gmail.com</span> / donatur12345</div>
-                        <div class="flex justify-between items-center"><span class="text-[#64748B]">Bendahara:</span> <span class="font-bold text-[#0F172A]">bendahara@gsc.org</span> / bendahara12345</div>
-                        <div class="flex justify-between items-center"><span class="text-[#64748B]">Admin:</span> <span class="font-bold text-[#0F172A]">admin@gsc.org</span> / admin12345</div>
-                    </div>
-                </details>
-            </div>
         </div>
 
         <!-- Back to Home -->

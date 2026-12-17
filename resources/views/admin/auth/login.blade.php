@@ -124,17 +124,6 @@
                     <span>Masuk ke Dashboard</span>
                 </button>
             </form>
-
-            <!-- Development Notice -->
-            <div class="mt-6 pt-5 border-t border-[#E2E8F0]">
-                <p class="text-[11px] text-[#475569] font-semibold mb-1.5 flex items-center gap-1.5">
-                    <i data-lucide="key" class="w-3.5 h-3.5 text-[#077A97]"></i> Akun Pengelola Awal:
-                </p>
-                <div class="bg-[#F8FAFC] p-2.5 rounded text-[11px] font-mono text-[#475569] space-y-1 border border-[#E2E8F0]">
-                    <div>Bendahara: <span class="text-[#077A97] font-bold">bendahara@gsc.org</span> / <span class="text-[#0F172A]">bendahara12345</span></div>
-                    <div>Admin: <span class="text-[#077A97] font-bold">admin@gsc.org</span> / <span class="text-[#0F172A]">admin12345</span></div>
-                </div>
-            </div>
         </div>
 
         <p class="text-center text-xs text-[#64748B] mt-6">

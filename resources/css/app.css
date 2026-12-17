@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Official Figma Design System Palette — Dominant #077A97 */
+    --color-primary-50: #EDF6F8;
+    --color-primary-100: #D4EAEF;
+    --color-primary-200: #A9D4DF;
+    --color-primary-300: #78B7C6;
+    --color-primary-400: #3D9AB1;
+    --color-primary-500: #0A8AA9;
+    --color-primary-600: #077A97;
+    --color-primary-700: #095E70;
+    --color-primary-800: #074B5A;
+    --color-primary-900: #053A46;
+    --color-primary-950: #03252E;
+
+    --color-brand-50: #EDF6F8;
+    --color-brand-100: #D4EAEF;
+    --color-brand-200: #A9D4DF;
+    --color-brand-300: #78B7C6;
+    --color-brand-400: #3D9AB1;
+    --color-brand-500: #0A8AA9;
+    --color-brand-600: #077A97;
+    --color-brand-700: #095E70;
+    --color-brand-800: #074B5A;
+    --color-brand-900: #053A46;
+    --color-brand-950: #03252E;
+
+    /* Standardized Border Radius */
+    --radius-sm: 5px;
+    --radius-md: 5px;
+    --radius-lg: 5px;
+    --radius-xl: 5px;
+    --radius-2xl: 5px;
+    --radius-3xl: 5px;
+    --radius-statement: 18px;
+}
+
+.bg-statement {
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.045) 0px,
+            rgba(255, 255, 255, 0.045) 2px,
+            transparent 2px,
+            transparent 14px
+        ),
+        linear-gradient(135deg, #077A97 0%, #077A97 70%, #095E70 100%);
+}
+
+.rounded-statement {
+    border-radius: 18px;
+}
+
+.bg-footer-gsc {
+    background: linear-gradient(135deg, #077A97 0%, #077A97 70%, #095E70 100%);
+}
